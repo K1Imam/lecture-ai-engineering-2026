@@ -5,6 +5,7 @@
 """
 
 import json
+import random
 from functools import cache
 from pathlib import Path
 
@@ -130,3 +131,33 @@ def search_graph(query: str) -> str:
         return json.dumps({"error": str(e)}, ensure_ascii=False)
     except APIError as e:
         return json.dumps({"error": api_error_message(e.code)}, ensure_ascii=False)
+
+
+def make_quiz(lecture: int) -> str:
+    """指定した回の用語から1つを選び、確認問題と答えを返す。
+
+    「第2回の確認問題を出して」のように、
+    復習用の問題を求められたときに使う。
+    """
+
+    # 1. 用語集を読み込む
+    terms = load_glossary()
+
+    # 2. 指定した回の用語を集める
+    lecture_terms = [entry for entry in terms if entry.get("lecture") == lecture]
+
+    # 該当する用語がない場合
+    if not lecture_terms:
+        return f"第{lecture}回の用語は用語集に登録されていません。"
+
+    # 3. 用語を1つランダムに選ぶ
+    selected = random.choice(lecture_terms)
+
+    # 4. 問題と答えを作成
+    quiz = {
+        "question": f"「{selected['term']}」の意味は？",
+        "answer": selected["definition"],
+    }
+
+    # 5. JSON形式の文字列で返す
+    return json.dumps(quiz, ensure_ascii=False, indent=2)
