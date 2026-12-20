@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 *.pyc
 note.md
+evaluation.md
 
 # 秘密情報はコミットしない（APIキーは Codespaces secret で渡す）
 .env
