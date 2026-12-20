@@ -85,6 +85,7 @@
 "retrieved material from that lecture. "
 "Reserve one tool call for the required internal answer-basis declaration "
 "before producing the final answer.\n"
+```
 
 - 比べた質問：選んだ失敗分類からQ18（×）、品質維持の確認用としてQ12（○）を選んだ。いずれも変更前後に正常終了トレースがある。同じ20問全体も再評価用に送った。
 
